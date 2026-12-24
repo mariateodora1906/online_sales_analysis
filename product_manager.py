@@ -24,3 +24,10 @@ class ProductManager:
 
     def display_total_value(self):
         print(f"Total inventory value: {self.total_value():.2f} RON")
+
+    def remove_product(self, name):
+        product = self.find_product(name)
+        if product is None:
+            raise ValueError(f"product '{name}' does not exist and cannot be removed.")
+        self.products.remove(product)
+        return product
