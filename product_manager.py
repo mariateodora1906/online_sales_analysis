@@ -24,3 +24,10 @@ class ProductManager:
 
     def display_total_value(self):
         print(f"Total inventory value: {self.total_value():.2f} RON")
+
+    def update_product_quantity(self, name, new_quantity):
+        product = self.find_product(name)
+        if product is None:
+            raise ValueError(f"product '{name}' does not exist and cannot be updated.")
+        product.update_quantity(new_quantity)
+        return product
