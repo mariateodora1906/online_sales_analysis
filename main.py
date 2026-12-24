@@ -10,6 +10,14 @@ manager.add_product(Product("Baby bottle", 45, 8))
 manager.add_product(Product("Car seat", 1100, 15))
 manager.add_product(Product("Crib", 850, 5))
 
-print("=== Available products ===")
+print("=== Removing products ===")
+for name in ["Crib", "Scooter"]:
+    try:
+        removed = manager.remove_product(name)
+        print(f"  removed: {removed.name}")
+    except ValueError as e:
+        print(f"  removal rejected: {e}")
+
+print("\n=== Available products ===")
 manager.display_products()
 manager.display_total_value()

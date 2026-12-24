@@ -31,3 +31,10 @@ class ProductManager:
             raise ValueError(f"product '{name}' does not exist and cannot be updated.")
         product.update_quantity(new_quantity)
         return product
+
+    def remove_product(self, name):
+        product = self.find_product(name)
+        if product is None:
+            raise ValueError(f"product '{name}' does not exist and cannot be removed.")
+        self.products.remove(product)
+        return product
