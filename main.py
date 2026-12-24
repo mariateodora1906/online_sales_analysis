@@ -1,6 +1,9 @@
 
+import random
+
 from product import Product
 from product_manager import ProductManager
+from cart import Cart
 
 manager = ProductManager()
 
@@ -21,3 +24,10 @@ for name in ["Crib", "Scooter"]:
 print("\n=== Updating the quantity ===")
 updated = manager.update_product_quantity("Baby bottle", 25)
 print(f"  {updated.name}: {updated.quantity} pcs")
+
+print("\n=== Customer cart (3 random products) ===")
+cart = Cart()
+for product in random.sample(manager.products, 3):
+    cart.add_product(product)
+cart.display_cart()
+cart.display_total()
